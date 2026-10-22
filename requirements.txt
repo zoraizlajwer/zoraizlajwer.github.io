@@ -1,0 +1,4 @@
+# Zensical replaces mkdocs + mkdocs-material + mkdocs-jupyter.
+# After your first successful build, run `pip freeze | grep -i zensical`
+# and pin the exact version here (e.g. zensical==X.Y.Z) so builds stay reproducible.
+zensical

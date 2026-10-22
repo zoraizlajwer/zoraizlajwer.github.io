@@ -1,0 +1,98 @@
+# ============================================================
+# PORTFOLIO CONFIGURATION  (Zensical)
+# ============================================================
+
+[project]
+site_name = "Zoraiz Lajwer - Portfolio"
+site_description = "Portfolio of Zoraiz Lajwer — GIS, Remote Sensing, and Spatial Data Science"
+site_author = "Zoraiz Lajwer"
+site_url = "https://zoraizlajwer.github.io/"
+copyright = "Copyright &copy; Zoraiz Lajwer"
+
+extra_css = ["assets/css/extra.css"]
+
+# Navigation. Add one line per new project under "Projects".
+nav = [
+  { "Home" = "index.md" },
+  { "Projects" = [
+      { "Overview" = "projects/index.md" },
+      { "Punjab Master Plans" = "projects/punjab-master-plans.md" },
+      { "Urban Heat Island Analysis (Sample)" = "projects/sample-urban-heat.md" },
+      { "SAR Flood Extent Mapping (Sample)" = "projects/sample-flood-mapping.md" },
+  ] },
+  # { "Publications" = "publications.md" },
+  { "Map Gallery" = "gallery.md" },
+  { "Experience" = "experience.md" },
+  { "Contact" = "contact.md" },
+]
+
+[project.theme]
+# "classic" keeps the Material-for-MkDocs look and class names (md-*), which
+# extra.css and the overrides depend on.
+variant = "classic"
+custom_dir = "overrides"
+favicon = "assets/images/favicon.svg"
+features = [
+  "navigation.tabs",             # Top-level nav items as horizontal tabs
+  "navigation.top",              # Back-to-top button
+  "navigation.instant",          # Faster page loads
+  "navigation.instant.prefetch", # Prefetch on hover
+  "navigation.tracking",         # Keep URL in sync with section
+  "content.tooltips",
+  "content.code.copy",           # Copy button on code blocks
+]
+
+[project.theme.icon]
+# Header logo. Browse icons at https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/
+logo = "material/earth"
+
+[project.theme.font]
+text = "DM Sans"
+code = "Roboto Mono"
+
+# Colours: the real palette (teal on light, mint on dark) is defined by the
+# tokens at the top of docs/assets/css/extra.css. primary/accent below are only
+# the closest built-in names so the theme has something sensible to fall back on.
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "cyan"
+toggle.icon = "material/brightness-3"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "cyan"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to light mode"
+
+# Footer social icons
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/zoraizlajwer"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/zoraizlajwer/"
+
+[[project.extra.social]]
+icon = "material/email"
+link = "mailto:zoraizlajwer.gis@gmail.com"
+
+# ------------------------------------------------------------
+# Markdown extensions (same set as before)
+# ------------------------------------------------------------
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.superfences]
+
+# Renders :material-icon: / :fontawesome-brands-icon: inline icons
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"

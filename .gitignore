@@ -1,0 +1,14 @@
+# Build output and caches
+site/
+.cache/
+__pycache__/
+
+# Local environments
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

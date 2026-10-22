@@ -1,0 +1,850 @@
+/* ═══════════════════════════════════════════════════════════════
+   PORTFOLIO STYLES
+   Light: Slate & Teal  — off-white canvas, white cards, teal accent
+   Dark:  Deep Slate    — charcoal-navy canvas, elevated cards, mint accent
+   Fonts: DM Serif Display (headings) + DM Sans (body, loaded by the theme)
+
+   To re-colour the site, change the tokens in the first two blocks.
+   Everything below reads from them.
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
+
+/* ─── Tokens — light ────────────────────────────────────────── */
+:root {
+  --c-bg: #f8f9fa; /* page background            */
+  --c-surface: #ffffff; /* cards, header, footer      */
+  --c-surface-2: #f1f4f6; /* inset areas, code, badges  */
+  --c-text: #212529; /* body + headings            */
+  --c-muted: #5a6570; /* secondary text             */
+  --c-accent: #008080; /* links, buttons, highlights */
+  --c-accent-hover: #006666;
+  --c-accent-2: #4a90e2; /* secondary accent (gradients, focus) */
+  --c-on-accent: #ffffff; /* text on solid accent       */
+  --c-line: rgba(33, 37, 41, 0.12);
+  --c-line-strong: rgba(33, 37, 41, 0.22);
+  --c-shadow: rgba(18, 24, 36, 0.08);
+  --c-shadow-lg: rgba(18, 24, 36, 0.16);
+  --c-glow: rgba(0, 128, 128, 0.14);
+  --radius: 14px;
+}
+
+/* ─── Tokens — dark ─────────────────────────────────────────── */
+[data-md-color-scheme="slate"] {
+  --c-bg: #121824;
+  --c-surface: #1a2333;
+  --c-surface-2: #252d3a;
+  --c-text: #e9ecef;
+  --c-muted: #a3adba;
+  --c-accent: #00ffcc;
+  --c-accent-hover: #00ffff;
+  --c-accent-2: #4a90e2;
+  --c-on-accent: #0b1320;
+  --c-line: rgba(233, 236, 239, 0.12);
+  --c-line-strong: rgba(233, 236, 239, 0.24);
+  --c-shadow: rgba(0, 0, 0, 0.35);
+  --c-shadow-lg: rgba(0, 0, 0, 0.55);
+  --c-glow: rgba(0, 255, 204, 0.12);
+}
+
+/* ─── Material variable mapping ─────────────────────────────── */
+/* `body[...][...]` out-ranks the theme's own per-colour palette rules. */
+body[data-md-color-scheme][data-md-color-primary][data-md-color-accent],
+body[data-md-color-scheme] {
+  --md-default-bg-color: var(--c-bg);
+  --md-default-fg-color: var(--c-text);
+  --md-default-fg-color--light: var(--c-muted);
+  --md-default-fg-color--lighter: var(--c-line-strong);
+  --md-default-fg-color--lightest: var(--c-line);
+  --md-typeset-color: var(--c-text);
+  --md-typeset-a-color: var(--c-accent);
+  --md-accent-fg-color: var(--c-accent);
+  --md-accent-fg-color--transparent: var(--c-glow);
+  --md-primary-fg-color: var(--c-surface);
+  --md-primary-bg-color: var(--c-text);
+  --md-primary-bg-color--light: var(--c-muted);
+  --md-footer-bg-color: var(--c-surface);
+  --md-footer-bg-color--dark: var(--c-surface);
+  --md-footer-fg-color: var(--c-text);
+  --md-footer-fg-color--light: var(--c-muted);
+  --md-footer-fg-color--lighter: var(--c-muted);
+  --md-code-bg-color: var(--c-surface-2);
+  --md-code-fg-color: var(--c-text);
+  --md-typeset-table-color: var(--c-line);
+}
+
+body {
+  background: var(--c-bg);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-accent) 30%, transparent);
+}
+
+/* ─── Header + tabs ─────────────────────────────────────────── */
+.md-header {
+  color: var(--c-text);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: none;
+}
+
+.md-header--shadow {
+  box-shadow: 0 4px 18px var(--c-shadow);
+}
+
+.md-tabs {
+  color: var(--c-text);
+  background: transparent;
+}
+
+.md-tabs__link {
+  opacity: 0.72;
+  font-weight: 500;
+  transition:
+    opacity 0.18s ease,
+    color 0.18s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus-visible,
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1;
+  color: var(--c-accent);
+}
+
+/* Search is not used on this site */
+.md-search,
+[data-md-component="search"],
+label.md-header__button[for="__search"] {
+  display: none !important;
+}
+
+/* Header title/logo */
+.md-header__title {
+  font-weight: 600;
+}
+
+.md-header__button.md-logo svg {
+  fill: var(--c-accent);
+}
+
+/* ─── Headings ──────────────────────────────────────────────── */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--c-text);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+}
+
+.md-typeset h1 {
+  font-size: 2.4em;
+  letter-spacing: 0.005em;
+  line-height: 1.15;
+}
+
+.md-typeset h2 {
+  position: relative;
+  padding-bottom: 0.45rem;
+}
+
+.md-typeset h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 6rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--c-accent), transparent);
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--c-line);
+}
+
+/* ─── Page fade-in ──────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.md-content__inner {
+  animation: fadeUp 0.4s ease both;
+}
+
+/* ─── Hero ──────────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 1.75rem 1.5rem 2rem;
+  background:
+    radial-gradient(
+      60% 120% at 100% 0%,
+      color-mix(in srgb, var(--c-accent-2) 14%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      60% 120% at 0% 100%,
+      color-mix(in srgb, var(--c-accent) 12%, transparent),
+      transparent 60%
+    ),
+    var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px var(--c-shadow);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 2.75rem;
+    text-align: left;
+    padding: 2.75rem 3.25rem;
+  }
+  .hero .profile-photo {
+    flex-shrink: 0;
+    width: 240px;
+    height: 240px;
+    margin: 0;
+  }
+  .hero > div {
+    flex: 1;
+  }
+}
+
+.md-typeset .hero h1 {
+  font-size: 2.7rem;
+  margin: 0.4rem 0 0.35rem;
+  line-height: 1.1;
+}
+
+.md-typeset .hero p {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+  color: var(--c-muted);
+}
+
+.md-typeset .hero p strong {
+  color: var(--c-text);
+}
+
+.md-typeset .hero p em {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  color: var(--c-accent);
+  font-size: 1.12rem;
+}
+
+.hero + hr {
+  margin-top: 0.75rem;
+}
+
+/* ─── Profile photo ─────────────────────────────────────────── */
+.profile-photo {
+  display: block;
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--c-surface);
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+  box-shadow: 0 10px 30px var(--c-shadow-lg);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 40px var(--c-glow);
+}
+
+/* ─── About Me ──────────────────────────────────────────────── */
+.about-section {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-image {
+  flex: 0 0 auto;
+}
+
+.about-image img {
+  display: block;
+  width: 380px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 34px var(--c-shadow);
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    flex-direction: column;
+  }
+  .about-image img {
+    width: 100%;
+  }
+}
+
+/* ─── Shared card look ──────────────────────────────────────── */
+.md-typeset .grid.cards > ul > li,
+.project-card,
+.feature-item,
+.md-typeset .gallery figure {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px var(--c-shadow);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.project-card:hover,
+.feature-item:hover,
+.gallery figure:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--c-accent) 55%, var(--c-line));
+  box-shadow: 0 14px 34px var(--c-shadow-lg);
+}
+
+/* Skills grid: accent strip on top */
+.md-typeset .grid.cards > ul > li {
+  border-top: 3px solid var(--c-accent);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  border-bottom-color: var(--c-line);
+}
+
+.md-typeset .grid.cards .twemoji {
+  color: var(--c-accent);
+}
+
+/* ─── Project cards ─────────────────────────────────────────── */
+.project-card {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* text blocks are inset; the image paragraph runs edge to edge */
+.project-card > p {
+  padding: 0 1rem;
+}
+.project-card > p:has(> img:only-child) {
+  padding: 0;
+  margin: 0;
+}
+.project-card > :last-child {
+  padding-bottom: 1rem;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0;
+  margin-bottom: 0.75rem;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.04);
+}
+
+/* the whole card is clickable via the title link; buttons stay above it */
+.project-card > p > strong > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card .md-button {
+  position: relative;
+  z-index: 2;
+}
+
+.project-card:has(> p > strong > a:focus-visible) {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* ─── Timeline ──────────────────────────────────────────────── */
+.timeline {
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--c-line-strong);
+}
+
+.timeline-entry {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-entry::before {
+  content: "";
+  position: absolute;
+  left: -2.25rem;
+  top: 0.45rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--c-bg);
+  border: 2.5px solid var(--c-accent);
+  box-shadow: 0 0 0 4px var(--c-bg);
+  transition: background 0.2s ease;
+}
+
+.timeline-entry:hover::before {
+  background: var(--c-accent);
+}
+
+.timeline-entry h3 {
+  margin-top: 0;
+}
+
+/* ─── Project detail pages ──────────────────────────────────── */
+.project-hero {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.project-hero-text {
+  flex: 1;
+}
+
+.project-hero-img {
+  flex: 0 0 340px;
+}
+
+.project-hero-img img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 34px var(--c-shadow);
+}
+
+@media (max-width: 768px) {
+  .project-hero {
+    flex-direction: column;
+  }
+  .project-hero-img {
+    flex: none;
+    width: 100%;
+  }
+}
+
+.md-content__inner > p > img[alt*="Showcase"],
+.md-content__inner > p > img[alt*="showcase"] {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 34px var(--c-shadow);
+  margin: 1.5rem 0;
+}
+
+.md-typeset img.project-cover {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 34px var(--c-shadow);
+  margin: 1rem 0 1.25rem;
+}
+
+/* ─── Tech badges ───────────────────────────────────────────── */
+.tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.badge {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-line);
+  color: var(--c-text);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+}
+
+.project-cta-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+/* ─── Feature grid (used by the project template) ───────────── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0;
+}
+
+.feature-item {
+  border-top: 3px solid var(--c-accent);
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.feature-item h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+.md-typeset .md-button {
+  padding: 0.46em 1.2em;
+  line-height: 1.4;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--c-accent);
+  border: 1.5px solid var(--c-accent);
+  background: transparent;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  transform: translateY(-1px);
+  color: var(--c-on-accent);
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  box-shadow: 0 8px 20px var(--c-glow);
+}
+
+.md-typeset .md-button--primary {
+  color: var(--c-on-accent);
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus-visible {
+  background: var(--c-accent-hover);
+  border-color: var(--c-accent-hover);
+}
+
+/* ─── Inline links ──────────────────────────────────────────── */
+.md-content .md-typeset a:not(.md-button):not(.headerlink) {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--c-accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition:
+    color 0.18s ease,
+    text-decoration-color 0.18s ease;
+}
+
+.md-content
+  .md-typeset
+  a:not(.md-button):not(.headerlink):hover {
+  color: var(--c-accent-hover);
+  text-decoration-color: currentColor;
+}
+
+/* ─── Keyboard focus ────────────────────────────────────────── */
+.md-content .md-typeset a:focus-visible,
+.md-content .md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--c-accent-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─── Admonitions + inline code ─────────────────────────────── */
+.md-typeset .admonition.admonition,
+.md-typeset details.admonition,
+.md-typeset details[class] {
+  border-color: var(--c-accent);
+  border-radius: 10px;
+  background: var(--c-surface);
+  box-shadow: none;
+}
+
+.md-typeset .admonition.admonition > .admonition-title,
+.md-typeset details[class] > summary {
+  background-color: color-mix(in srgb, var(--c-accent) 12%, transparent);
+}
+
+.md-typeset .admonition.admonition > .admonition-title::before,
+.md-typeset details[class] > summary::before {
+  background-color: var(--c-accent);
+}
+
+.md-typeset code {
+  border-radius: 5px;
+}
+
+/* ─── Tab icons ─────────────────────────────────────────────── */
+.md-tabs__icon {
+  display: inline-block;
+  margin-right: -0.1em;
+  line-height: 1.4;
+  vertical-align: 0.8em;
+}
+
+.md-tabs__icon svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+/* ─── Footer ────────────────────────────────────────────────── */
+.md-footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--c-line);
+}
+
+.md-footer-meta {
+  background: var(--c-surface);
+}
+
+.md-footer-meta__inner .md-copyright,
+.md-copyright__highlight {
+  color: var(--c-muted);
+}
+
+.md-social__link svg {
+  fill: var(--c-muted);
+  transition: fill 0.18s ease;
+}
+
+.md-social__link:hover svg {
+  fill: var(--c-accent);
+}
+
+.md-top {
+  background: var(--c-surface);
+  color: var(--c-accent);
+  border: 1px solid var(--c-line);
+  box-shadow: 0 6px 20px var(--c-shadow);
+}
+
+/* ─── Contact table ─────────────────────────────────────────── */
+.contact-table {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+}
+
+.md-typeset .contact-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  font-size: 0.85rem;
+}
+
+.md-typeset .contact-table th,
+.md-typeset .contact-table td {
+  padding: 0.95rem 1.1rem;
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  text-align: left;
+  vertical-align: middle;
+  background: transparent;
+}
+
+.md-typeset .contact-table tr:first-child th,
+.md-typeset .contact-table tr:first-child td {
+  border-top: 0;
+}
+
+.md-typeset .contact-table th {
+  width: 38%;
+  font-weight: 700;
+  color: var(--c-text);
+  white-space: nowrap;
+}
+
+.md-typeset .contact-table td {
+  overflow-wrap: anywhere;
+}
+
+.ct-icon {
+  display: inline-block;
+  margin-right: 0.6rem;
+  vertical-align: -0.2em;
+  color: var(--c-text);
+}
+
+.ct-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+@media (max-width: 600px) {
+  .md-typeset .contact-table th {
+    width: auto;
+  }
+}
+
+/* ─── Map gallery ───────────────────────────────────────────── */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.md-typeset .gallery figure {
+  display: block;
+  margin: 0;
+  width: auto;
+  overflow: hidden;
+}
+
+.gallery figure > p {
+  margin: 0;
+}
+
+.gallery figure a {
+  display: block;
+  text-decoration: none !important;
+  overflow: hidden;
+}
+
+.md-typeset .gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: 0;
+  transition: transform 0.4s ease;
+}
+
+.gallery figure:hover img {
+  transform: scale(1.04);
+}
+
+.md-typeset .gallery figcaption {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0.7rem 1rem 0.85rem;
+  text-align: left;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--c-text);
+}
+
+.gallery figcaption strong {
+  display: block;
+}
+
+.gallery figcaption span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--c-muted);
+}
+
+/* ─── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .md-content__inner {
+    animation: none !important;
+  }
+  .md-typeset .md-button,
+  .project-card,
+  .project-card img,
+  .gallery figure,
+  .gallery img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ─── Print (e.g. "Save as PDF" of Experience) ──────────────── */
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-footer,
+  .md-top,
+  .md-sidebar,
+  .md-source-file,
+  .md-typeset .md-button {
+    display: none !important;
+  }
+
+  .md-content__inner,
+  .hero,
+  .project-card,
+  .timeline-entry::before {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero,
+  .md-typeset .grid.cards > ul > li,
+  .project-card,
+  .feature-item {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-color: #999 !important;
+    break-inside: avoid;
+  }
+
+  .md-typeset h1,
+  .md-typeset h2,
+  .md-typeset h3 {
+    color: #000 !important;
+    break-after: avoid;
+  }
+
+  .md-content__inner {
+    margin: 0;
+  }
+
+  .md-typeset a:not(.md-button)::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #555;
+    word-break: break-all;
+  }
+  .md-typeset a[href^="#"]::after,
+  .md-typeset a[href^="../"]::after,
+  .md-typeset a[href^="projects"]::after {
+    content: "";
+  }
+}
+
+.no-border table,
+.no-border th,
+.no-border td {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
