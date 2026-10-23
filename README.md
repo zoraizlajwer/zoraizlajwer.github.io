@@ -6,7 +6,7 @@ Personal portfolio of **Zoraiz Lajwer**, GIS analyst and researcher (remote sens
 
 **Live site:** <https://zoraizlajwer.github.io/>
 
-## What's inside
+<!-- ## What's inside
 
 | Section | Source file |
 |---|---|
@@ -77,4 +77,4 @@ Edit a token and every page follows.
 
 ## Content notes
 
-Pages marked **(Sample)** and the images in the Map Gallery are placeholders. Replace them with your own work before sharing the site widely.
+Pages marked **(Sample)** and the images in the Map Gallery are placeholders. Replace them with your own work before sharing the site widely. -->
