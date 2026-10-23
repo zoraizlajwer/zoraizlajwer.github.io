@@ -1,54 +1,61 @@
-/* ═══════════════════════════════════════════════════════════════
+/* ═════════════════════════════════════════════════════════════════════════════
    PORTFOLIO STYLES
    Light: Slate & Teal  — off-white canvas, white cards, teal accent
    Dark:  Deep Slate    — charcoal-navy canvas, elevated cards, mint accent
-   Fonts: DM Serif Display (headings) + DM Sans (body, loaded by the theme)
+   Fonts: DM Serif Display (headings) + DM Sans (body, loaded by theme)
 
-   To re-colour the site, change the tokens in the first two blocks.
-   Everything below reads from them.
-   ═══════════════════════════════════════════════════════════════ */
+   HOW TO CUSTOMIZE:
+   - Change colors in the :root and [data-md-color-scheme="slate"] blocks below.
+   - Adjust spacing, border-radius, or layout in the respective component sections.
+   ═════════════════════════════════════════════════════════════════════════════ */
 
 @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
 
-/* ─── Tokens — light ────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   1. DESIGN TOKENS (Variables)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Light Theme Variables (Default) */
 :root {
-  --c-bg: #f8f9fa; /* page background            */
-  --c-surface: #ffffff; /* cards, header, footer      */
-  --c-surface-2: #f1f4f6; /* inset areas, code, badges  */
-  --c-text: #212529; /* body + headings            */
-  --c-muted: #5a6570; /* secondary text             */
-  --c-accent: #008080; /* links, buttons, highlights */
-  --c-accent-hover: #006666;
-  --c-accent-2: #4a90e2; /* secondary accent (gradients, focus) */
-  --c-on-accent: #ffffff; /* text on solid accent       */
-  --c-line: rgba(33, 37, 41, 0.12);
-  --c-line-strong: rgba(33, 37, 41, 0.22);
-  --c-shadow: rgba(18, 24, 36, 0.08);
-  --c-shadow-lg: rgba(18, 24, 36, 0.16);
-  --c-glow: rgba(0, 128, 128, 0.14);
-  --radius: 14px;
+  --c-bg: #f8f9fa;             /* Overall page background color */
+  --c-surface: #ffffff;        /* Background for cards, headers, footers */
+  --c-surface-2: #f1f4f6;      /* Secondary surface (code blocks, tech badges) */
+  --c-text: #212529;           /* Primary text and heading color */
+  --c-muted: #5a6570;          /* Secondary/muted text color */
+  --c-accent: #008080;         /* Primary accent color (links, primary buttons) */
+  --c-accent-hover: #006666;   /* Hover state for accent elements */
+  --c-accent-2: #4a90e2;       /* Secondary accent (focus rings, gradient blends) */
+  --c-on-accent: #ffffff;      /* Text color when placed over filled accent buttons */
+  --c-line: rgba(33, 37, 41, 0.12);        /* Subtle subtle border lines */
+  --c-line-strong: rgba(33, 37, 41, 0.22); /* Darker borders (timeline, dividers) */
+  --c-shadow: rgba(18, 24, 36, 0.08);     /* Soft shadow for cards and hero */
+  --c-shadow-lg: rgba(18, 24, 36, 0.16);  /* Larger shadow for hover states */
+  --c-glow: rgba(0, 128, 128, 0.14);      /* Subtle glow effect around hovered elements */
+  --radius: 14px;              /* Global border-radius for cards and containers */
 }
 
-/* ─── Tokens — dark ─────────────────────────────────────────── */
+/* Dark Theme Variables (Activated via MkDocs Slate color scheme) */
 [data-md-color-scheme="slate"] {
-  --c-bg: #121824;
-  --c-surface: #1a2333;
-  --c-surface-2: #252d3a;
-  --c-text: #e9ecef;
-  --c-muted: #a3adba;
-  --c-accent: #00ffcc;
-  --c-accent-hover: #00ffff;
-  --c-accent-2: #4a90e2;
-  --c-on-accent: #0b1320;
-  --c-line: rgba(233, 236, 239, 0.12);
-  --c-line-strong: rgba(233, 236, 239, 0.24);
-  --c-shadow: rgba(0, 0, 0, 0.35);
-  --c-shadow-lg: rgba(0, 0, 0, 0.55);
-  --c-glow: rgba(0, 255, 204, 0.12);
+  --c-bg: #121824;             /* Dark page background */
+  --c-surface: #1a2333;        /* Dark card/header background */
+  --c-surface-2: #252d3a;      /* Dark secondary surface (code, badges) */
+  --c-text: #e9ecef;           /* Light text color */
+  --c-muted: #a3adba;          /* Muted grey-blue text */
+  --c-accent: #00ffcc;         /* Vibrant mint green accent */
+  --c-accent-hover: #00ffff;   /* Bright cyan hover state */
+  --c-accent-2: #4a90e2;       /* Secondary accent */
+  --c-on-accent: #0b1320;      /* Dark text on bright accent buttons */
+  --c-line: rgba(233, 236, 239, 0.12);        /* Dark mode subtle borders */
+  --c-line-strong: rgba(233, 236, 239, 0.24); /* Dark mode stronger borders */
+  --c-shadow: rgba(0, 0, 0, 0.35);            /* Dark mode card shadow */
+  --c-shadow-lg: rgba(0, 0, 0, 0.55);         /* Dark mode elevated hover shadow */
+  --c-glow: rgba(0, 255, 204, 0.12);         /* Dark mode mint glow effect */
 }
 
-/* ─── Material variable mapping ─────────────────────────────── */
-/* `body[...][...]` out-ranks the theme's own per-colour palette rules. */
+/* ─────────────────────────────────────────────────────────────────────────────
+   2. MKDOCS MATERIAL THEME VARIABLE MAPPING
+   Maps our custom CSS tokens into MkDocs Material internal variables.
+   ───────────────────────────────────────────────────────────────────────────── */
 body[data-md-color-scheme][data-md-color-primary][data-md-color-accent],
 body[data-md-color-scheme] {
   --md-default-bg-color: var(--c-bg);
@@ -77,11 +84,14 @@ body {
   background: var(--c-bg);
 }
 
+/* Custom Text Highlight/Selection Color */
 ::selection {
   background: color-mix(in srgb, var(--c-accent) 30%, transparent);
 }
 
-/* ─── Header + tabs ─────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   3. HEADER & NAVIGATION TABS
+   ───────────────────────────────────────────────────────────────────────────── */
 .md-header {
   color: var(--c-text);
   background: var(--c-surface);
@@ -89,6 +99,7 @@ body {
   box-shadow: none;
 }
 
+/* Header shadow when scrolled */
 .md-header--shadow {
   box-shadow: 0 4px 18px var(--c-shadow);
 }
@@ -101,11 +112,10 @@ body {
 .md-tabs__link {
   opacity: 0.72;
   font-weight: 500;
-  transition:
-    opacity 0.18s ease,
-    color 0.18s ease;
+  transition: opacity 0.18s ease, color 0.18s ease;
 }
 
+/* Active and Hovered Navigation Tab State */
 .md-tabs__link:hover,
 .md-tabs__link:focus-visible,
 .md-tabs__item--active .md-tabs__link {
@@ -113,23 +123,25 @@ body {
   color: var(--c-accent);
 }
 
-/* Search is not used on this site */
+/* Hide unused search component */
 .md-search,
 [data-md-component="search"],
 label.md-header__button[for="__search"] {
   display: none !important;
 }
 
-/* Header title/logo */
 .md-header__title {
   font-weight: 600;
 }
 
+/* Header Logo Icon Color */
 .md-header__button.md-logo svg {
   fill: var(--c-accent);
 }
 
-/* ─── Headings ──────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   4. TYPOGRAPHY & HEADINGS
+   ───────────────────────────────────────────────────────────────────────────── */
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3 {
@@ -144,6 +156,7 @@ label.md-header__button[for="__search"] {
   line-height: 1.15;
 }
 
+/* H2 Gradient Bottom Border Accent */
 .md-typeset h2 {
   position: relative;
   padding-bottom: 0.45rem;
@@ -154,8 +167,8 @@ label.md-header__button[for="__search"] {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 6rem;
-  height: 3px;
+  width: 6rem;                  /* Length of accent bar under section titles */
+  height: 3px;                  /* Thickness of accent bar */
   border-radius: 3px;
   background: linear-gradient(90deg, var(--c-accent), transparent);
 }
@@ -164,7 +177,9 @@ label.md-header__button[for="__search"] {
   border-bottom-color: var(--c-line);
 }
 
-/* ─── Page fade-in ──────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   5. ANIMATIONS (Page Entrance)
+   ───────────────────────────────────────────────────────────────────────────── */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -180,10 +195,13 @@ label.md-header__button[for="__search"] {
   animation: fadeUp 0.4s ease both;
 }
 
-/* ─── Hero ──────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   6. HERO SECTION
+   ───────────────────────────────────────────────────────────────────────────── */
 .hero {
   text-align: center;
   padding: 1.75rem 1.5rem 2rem;
+  /* Multi-radial background gradient blending primary & secondary accent colors */
   background:
     radial-gradient(
       60% 120% at 100% 0%,
@@ -201,6 +219,7 @@ label.md-header__button[for="__search"] {
   box-shadow: 0 10px 40px var(--c-shadow);
 }
 
+/* Responsive Hero Layout (Desktop split) */
 @media (min-width: 900px) {
   .hero {
     display: flex;
@@ -247,7 +266,7 @@ label.md-header__button[for="__search"] {
   margin-top: 0.75rem;
 }
 
-/* ─── Profile photo ─────────────────────────────────────────── */
+/* Profile Avatar Formatting */
 .profile-photo {
   display: block;
   width: 170px;
@@ -256,20 +275,20 @@ label.md-header__button[for="__search"] {
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--c-surface);
-  outline: 2px solid var(--c-accent);
+  outline: 2px solid var(--c-accent);     /* Accent outline ring around avatar */
   outline-offset: 4px;
   box-shadow: 0 10px 30px var(--c-shadow-lg);
-  transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .profile-photo:hover {
-  transform: scale(1.04);
+  transform: scale(1.04);                 /* Slight zoom on hover */
   box-shadow: 0 14px 40px var(--c-glow);
 }
 
-/* ─── About Me ──────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   7. ABOUT ME SECTION
+   ───────────────────────────────────────────────────────────────────────────── */
 .about-section {
   display: flex;
   gap: 2.5rem;
@@ -291,6 +310,7 @@ label.md-header__button[for="__search"] {
   box-shadow: 0 10px 34px var(--c-shadow);
 }
 
+/* Mobile layout stack for About Me section */
 @media (max-width: 600px) {
   .about-section {
     flex-direction: column;
@@ -300,7 +320,10 @@ label.md-header__button[for="__search"] {
   }
 }
 
-/* ─── Shared card look ──────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   8. SHARED CARD COMPONENTS
+   Shared styling across grids, project cards, and feature items.
+   ───────────────────────────────────────────────────────────────────────────── */
 .md-typeset .grid.cards > ul > li,
 .project-card,
 .feature-item,
@@ -309,22 +332,20 @@ label.md-header__button[for="__search"] {
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
   box-shadow: 0 2px 10px var(--c-shadow);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+/* Universal Card Hover Effect */
 .md-typeset .grid.cards > ul > li:hover,
 .project-card:hover,
 .feature-item:hover,
 .gallery figure:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px);             /* Lift card up on hover */
   border-color: color-mix(in srgb, var(--c-accent) 55%, var(--c-line));
   box-shadow: 0 14px 34px var(--c-shadow-lg);
 }
 
-/* Skills grid: accent strip on top */
+/* Skills Grid Top Accent Border */
 .md-typeset .grid.cards > ul > li {
   border-top: 3px solid var(--c-accent);
 }
@@ -337,21 +358,26 @@ label.md-header__button[for="__search"] {
   color: var(--c-accent);
 }
 
-/* ─── Project cards ─────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   9. PROJECT CARDS
+   ───────────────────────────────────────────────────────────────────────────── */
 .project-card {
   position: relative;
   padding: 0;
   overflow: hidden;
 }
 
-/* text blocks are inset; the image paragraph runs edge to edge */
+/* Text spacing within project cards */
 .project-card > p {
   padding: 0 1rem;
 }
+
+/* Image container formatting when image is first element in card */
 .project-card > p:has(> img:only-child) {
   padding: 0;
   margin: 0;
 }
+
 .project-card > :last-child {
   padding-bottom: 1rem;
 }
@@ -366,11 +392,12 @@ label.md-header__button[for="__search"] {
   transition: transform 0.4s ease;
 }
 
+/* Image zoom effect on card hover */
 .project-card:hover img {
   transform: scale(1.04);
 }
 
-/* the whole card is clickable via the title link; buttons stay above it */
+/* Makes entire project card clickable via pseudo-element overlay */
 .project-card > p > strong > a::after {
   content: "";
   position: absolute;
@@ -378,6 +405,7 @@ label.md-header__button[for="__search"] {
   z-index: 1;
 }
 
+/* Keep external links/buttons clickable above full-card link */
 .project-card .md-button {
   position: relative;
   z-index: 2;
@@ -388,10 +416,12 @@ label.md-header__button[for="__search"] {
   outline-offset: 3px;
 }
 
-/* ─── Timeline ──────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   10. EXPERIENCE TIMELINE
+   ───────────────────────────────────────────────────────────────────────────── */
 .timeline {
   padding-left: 1.75rem;
-  border-left: 2px solid var(--c-line-strong);
+  border-left: 2px solid var(--c-line-strong); /* Vertical line connecting entries */
 }
 
 .timeline-entry {
@@ -399,6 +429,7 @@ label.md-header__button[for="__search"] {
   margin-bottom: 2rem;
 }
 
+/* Timeline Dot Indicator */
 .timeline-entry::before {
   content: "";
   position: absolute;
@@ -413,6 +444,7 @@ label.md-header__button[for="__search"] {
   transition: background 0.2s ease;
 }
 
+/* Fill timeline dot on entry hover */
 .timeline-entry:hover::before {
   background: var(--c-accent);
 }
@@ -421,7 +453,9 @@ label.md-header__button[for="__search"] {
   margin-top: 0;
 }
 
-/* ─── Project detail pages ──────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   11. PROJECT DETAIL PAGES
+   ───────────────────────────────────────────────────────────────────────────── */
 .project-hero {
   display: flex;
   gap: 2.5rem;
@@ -453,6 +487,7 @@ label.md-header__button[for="__search"] {
   }
 }
 
+/* Showcase Banner Images */
 .md-content__inner > p > img[alt*="Showcase"],
 .md-content__inner > p > img[alt*="showcase"] {
   width: 100%;
@@ -471,7 +506,9 @@ label.md-header__button[for="__search"] {
   margin: 1rem 0 1.25rem;
 }
 
-/* ─── Tech badges ───────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   12. TECH BADGES & CTA BUTTON ROWS
+   ───────────────────────────────────────────────────────────────────────────── */
 .tech-badges {
   display: flex;
   flex-wrap: wrap;
@@ -498,7 +535,7 @@ label.md-header__button[for="__search"] {
   margin-top: 1.25rem;
 }
 
-/* ─── Feature grid (used by the project template) ───────────── */
+/* Feature Grid Layout */
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -516,7 +553,10 @@ label.md-header__button[for="__search"] {
   font-size: 1rem;
 }
 
-/* ─── Buttons ───────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   13. BUTTONS & INLINE LINKS
+   ───────────────────────────────────────────────────────────────────────────── */
+/* Secondary Outlined Button */
 .md-typeset .md-button {
   padding: 0.46em 1.2em;
   line-height: 1.4;
@@ -526,11 +566,7 @@ label.md-header__button[for="__search"] {
   color: var(--c-accent);
   border: 1.5px solid var(--c-accent);
   background: transparent;
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    background-color 0.18s ease,
-    color 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .md-typeset .md-button:hover,
@@ -542,6 +578,7 @@ label.md-header__button[for="__search"] {
   box-shadow: 0 8px 20px var(--c-glow);
 }
 
+/* Primary Solid Button */
 .md-typeset .md-button--primary {
   color: var(--c-on-accent);
   background: var(--c-accent);
@@ -554,26 +591,22 @@ label.md-header__button[for="__search"] {
   border-color: var(--c-accent-hover);
 }
 
-/* ─── Inline links ──────────────────────────────────────────── */
+/* Inline Body Text Links */
 .md-content .md-typeset a:not(.md-button):not(.headerlink) {
   color: var(--c-accent);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--c-accent) 40%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
-  transition:
-    color 0.18s ease,
-    text-decoration-color 0.18s ease;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
 
-.md-content
-  .md-typeset
-  a:not(.md-button):not(.headerlink):hover {
+.md-content .md-typeset a:not(.md-button):not(.headerlink):hover {
   color: var(--c-accent-hover);
   text-decoration-color: currentColor;
 }
 
-/* ─── Keyboard focus ────────────────────────────────────────── */
+/* Keyboard Navigation Focus Outline */
 .md-content .md-typeset a:focus-visible,
 .md-content .md-typeset .md-button:focus-visible {
   outline: 2px solid var(--c-accent-2);
@@ -581,7 +614,9 @@ label.md-header__button[for="__search"] {
   border-radius: 4px;
 }
 
-/* ─── Admonitions + inline code ─────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   14. ADMONITIONS, CODE BLOCKS & ICONS
+   ───────────────────────────────────────────────────────────────────────────── */
 .md-typeset .admonition.admonition,
 .md-typeset details.admonition,
 .md-typeset details[class] {
@@ -605,7 +640,6 @@ label.md-header__button[for="__search"] {
   border-radius: 5px;
 }
 
-/* ─── Tab icons ─────────────────────────────────────────────── */
 .md-tabs__icon {
   display: inline-block;
   margin-right: -0.1em;
@@ -619,7 +653,9 @@ label.md-header__button[for="__search"] {
   fill: currentColor;
 }
 
-/* ─── Footer ────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   15. FOOTER & BACK-TO-TOP BUTTON
+   ───────────────────────────────────────────────────────────────────────────── */
 .md-footer {
   margin-top: 2rem;
   border-top: 1px solid var(--c-line);
@@ -650,7 +686,9 @@ label.md-header__button[for="__search"] {
   box-shadow: 0 6px 20px var(--c-shadow);
 }
 
-/* ─── Contact table ─────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   16. CONTACT TABLE
+   ───────────────────────────────────────────────────────────────────────────── */
 .contact-table {
   margin: 1.5rem 0;
   overflow-x: auto;
@@ -713,7 +751,9 @@ label.md-header__button[for="__search"] {
   }
 }
 
-/* ─── Map gallery ───────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   17. MAP & IMAGE GALLERY GRID
+   ───────────────────────────────────────────────────────────────────────────── */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -741,7 +781,7 @@ label.md-header__button[for="__search"] {
 .md-typeset .gallery img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 3 / 2;                   /* Standardized image ratio for map thumbnails */
   object-fit: cover;
   margin: 0;
   transition: transform 0.4s ease;
@@ -772,7 +812,10 @@ label.md-header__button[for="__search"] {
   color: var(--c-muted);
 }
 
-/* ─── Reduced motion ────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   18. ACCESSIBILITY & PRINT STYLES
+   ───────────────────────────────────────────────────────────────────────────── */
+/* Disable animations for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .md-content__inner {
     animation: none !important;
@@ -787,7 +830,7 @@ label.md-header__button[for="__search"] {
   }
 }
 
-/* ─── Print (e.g. "Save as PDF" of Experience) ──────────────── */
+/* Clean black-and-white printing overrides (e.g. Save Page as PDF) */
 @media print {
   .md-header,
   .md-tabs,
@@ -828,12 +871,15 @@ label.md-header__button[for="__search"] {
     margin: 0;
   }
 
+  /* Print link URLs inline next to hyperlinked text */
   .md-typeset a:not(.md-button)::after {
     content: " (" attr(href) ")";
     font-size: 0.8em;
     color: #555;
     word-break: break-all;
   }
+  
+  /* Omit printing relative anchors or internal navigation URLs */
   .md-typeset a[href^="#"]::after,
   .md-typeset a[href^="../"]::after,
   .md-typeset a[href^="projects"]::after {
@@ -841,10 +887,37 @@ label.md-header__button[for="__search"] {
   }
 }
 
+/* Utility class to remove borders from embedded markdown tables */
 .no-border table,
 .no-border th,
 .no-border td {
   border: none !important;
   box-shadow: none !important;
   background: transparent !important;
+}
+
+/* Mobile Action Button Spacing Fix */
+@media (max-width: 600px) {
+  .md-typeset a.md-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+    margin: 0.45rem 0;
+  }
+
+  .md-typeset .project-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .md-typeset .project-cta-row > a.md-button {
+    margin: 0;
+  }
 }

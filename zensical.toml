@@ -31,7 +31,7 @@ nav = [
 # extra.css and the overrides depend on.
 variant = "classic"
 custom_dir = "overrides"
-favicon = "assets/images/favicon.svg"
+favicon = "assets/images/zl.png"
 features = [
   "navigation.tabs",             # Top-level nav items as horizontal tabs
   "navigation.top",              # Back-to-top button
