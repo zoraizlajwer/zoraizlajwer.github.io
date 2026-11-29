@@ -63,7 +63,7 @@ Overall CGPA: 3.71.
 ## Certifications
 
 ### MMP (Pvt.) Ltd.
-- **Certificate of Acknowledgement: Traffic and Transportation Surveys:** I conducted comprehensive traffic and transportation field surveys across the road networks of Tehsil Burewala (Package -V, District Vehari) to support Phase I of the Master Plans Land-Use and Zoning Plans for Local Government in Punjab. 
+- **Certificate of Acknowledgement: Traffic and Transportation Surveys:** Conducted comprehensive traffic and transportation field surveys across the road networks of Tehsil Burewala (Package -V, District Vehari) to support Phase I of the Master Plans Land-Use and Zoning Plans for Local Government in Punjab. 
 
 
 ### ESRI
