@@ -2,7 +2,7 @@
 
 [![Deploy site](https://github.com/zoraizlajwer/zoraizlajwer.github.io/actions/workflows/docs.yml/badge.svg)](https://github.com/zoraizlajwer/zoraizlajwer.github.io/actions/workflows/docs.yml)
 
-Personal portfolio of **Zoraiz Lajwer**, GIS analyst and researcher (remote sensing, SAR polarimetry, LULC mapping and cloud-based geospatial analysis).
+Personal portfolio of **Zoraiz Lajwer**, Geospatial Analyst | Cartography & Map Design | Building GIS Tools | Remote Sensing • ArcGIS Pro • QGIS • Google Earth Engine • Python.
 
 **Live site:** <https://zoraizlajwer.github.io/>
 
