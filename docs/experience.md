@@ -13,7 +13,7 @@ hide:
 
 <div class="timeline-entry" markdown>
 
-### GIS Intern — City Pulse Pvt. Ltd.
+### GIS Intern — City Pulse (Pvt.) Ltd.
 
 _April 2024 – December 2024 | Lahore, Pakistan_
 
@@ -28,7 +28,7 @@ _April 2024 – December 2024 | Lahore, Pakistan_
 
 </div>
 
-<div class="timeline-entry" markdown>
+<!-- <div class="timeline-entry" markdown>
 
 ### Surveyor (Traffic & Transportation) — MMP (Pvt.) Ltd.
 
@@ -39,7 +39,7 @@ _May 2023 | Lahore, Pakistan_
 - Conducted comprehensive traffic and transportation surveys across the road networks of Tehsil Burewala (Package-V, District Vehari).
 - Gathered field data for traffic analysis to support the structural development of regional land-use plans.
 
-</div>
+</div> -->
 
 </div>
 
@@ -61,6 +61,10 @@ Overall CGPA: 3.71.
 ---
 
 ## Certifications
+
+### MMP (Pvt.) Ltd.
+- **Certificate of Acknowledgement: Traffic and Transportation Surveys:** I conducted comprehensive traffic and transportation field surveys across the road networks of Tehsil Burewala (Package -V, District Vehari) to support Phase I of the Master Plans Land-Use and Zoning Plans for Local Government in Punjab. 
+
 
 ### ESRI
 - **GIS Basics** 

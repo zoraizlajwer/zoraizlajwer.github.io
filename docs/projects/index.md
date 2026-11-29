@@ -12,6 +12,20 @@ A selection of my projects. Click any card to explore.
 <div class="grid" markdown>
 
 <div class="project-card" markdown>
+![Contour pattern cover for the Punjab master plans project](../assets/images/iran-map-a4.webp)
+
+**[Map of Iran](map-of-iran.md)**
+
+Large-format (A0) reference map of Iran, digitized from atlas photographs and designed in ArcGIS Pro.
+
+`ArcGIS Pro` `Cartography` `Georeferencing` `Digitizing`
+
+
+[Read more →](map-of-iran.md){ .md-button }
+
+</div>
+
+<!-- <div class="project-card" markdown>
 ![Contour pattern cover for the Punjab master plans project](../assets/images/project-cover.webp)
 
 **[Punjab Master Plans — Land-Use & Zoning](punjab-master-plans.md)**
@@ -49,6 +63,6 @@ Sample project: flood water detection from Sentinel-1 radar change detection.
 
 [Read more →](sample-flood-mapping.md){ .md-button }
 
-</div>
+</div> -->
 
 </div>

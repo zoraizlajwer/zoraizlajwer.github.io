@@ -9,7 +9,7 @@ hide:
   <img src="assets/images/profile.webp" alt="Portrait of Zoraiz Lajwer" class="profile-photo" width="255" height="255" fetchpriority="high">
   <div>
     <h1>Zoraiz Lajwer</h1>
-    <p><strong>Researcher &amp; GIS Analyst</strong></p>
+    <p><strong>Geospatial Analyst | Cartography & Map Design</strong></p>
     <!-- <p><em>Turning Satellite Imagery into Spatial Insights</em></p> -->
   </div>
 </div>
@@ -21,9 +21,21 @@ hide:
 <div class="about-section" markdown>
 <div class="about-text" markdown>
 
-Currently pursuing a Bachelor of Science in Geographical Information Systems (BSGIS) at the University of the Punjab, I am building a career focused on turning complex geographic data into meaningful analysis, clear visualizations, and practical digital tools. I actively combine GIS with GeoAI, automated data analysis, and custom application development.
+I'm a geospatial analyst who builds tools and designs maps. I enjoy turning satellite imagery and spatial data into clear analysis, well-designed cartography, and practical digital tools.
+ 
+I'm in my final year of a BS in Geographic Information Systems at the University of the Punjab (CGPA 3.71), with a 9-month GIS internship at City Pulse.
+ 
+What I work with
+ • Remote sensing: satellite imagery analysis with Google Earth Engine and ArcGIS Pro
+ • Cartography: large-format and thematic map design (ArcGIS Pro, QGIS)
+ • Spatial analysis and data: vector and raster analysis, PostGIS
+ • Building tools: automating workflows and creating small tools with Python and JavaScript
+ 
+I also build side projects, like Spotibar, an open-source Rainmeter skin, because I enjoy understanding how systems work.
+ 
+Open to: GIS analyst, cartography and remote sensing opportunities (internships and remote work welcome).
 
-**Focus areas:** remote sensing,  land-use / land-cover mapping,  and cloud-based geospatial analysis.
+**Focus areas:** gis,  remote-sensing,  cartography, webgis.
 
 
 </div>
@@ -39,7 +51,7 @@ Currently pursuing a Bachelor of Science in Geographical Information Systems (BS
 ---
 
 [View My Projects :material-arrow-right:](projects/index.md){ .md-button .md-button--primary }
-[Download CV :material-download:](assets/ZoraizLajwer_CV.pdf){ .md-button }
+<!-- [Download CV :material-download:](assets/ZoraizLajwer_CV.pdf){ .md-button } -->
 
 ---
 
